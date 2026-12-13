@@ -18,17 +18,29 @@ ffmpeg и серверного HLS. Поэтому TorrServer может быт�
 - `player.js: initTranscodingOffPlayback` — сам прямой путь: `<ts>/stream?link=…&play`,
   дорожки звука из `video.audioTracks`.
 
-## Встроенный TorrServer
+## MonoServer на телевизоре
 
-С 1.0.2 — в основной сборке (до неё была отдельная `com.torrstream.app.ts`).
-Настройки → TorrServer → «Использовать TorrServer, установленный на этом
-устройстве», как в Android-приложении. Сначала проверяется
-`127.0.0.1:8090/echo`: если TorrServer уже работает — используется он. Иначе на
-телевизоре с root (Homebrew Channel) приложение скачивает официальную сборку
-YouROK `TorrServer-linux-arm7` в `/media/developer/torrstream-torrserver`,
-запускает её и ставит автозапуск (`/var/lib/webosbrew/init.d`). Всё через
-`luna://org.webosbrew.hbchannel.service/exec`; код — `torrents.js: WebOSTorrServer`.
-Без root приложение работает как обычно.
+С 1.0.7 вместо официального TorrServer приложение ставит
+[MonoServer](https://github.com/cash94/MonoServer) — TorrServer с тем же API, отдельным
+пакетом `online.torrstream.monoserver`, порт 8099. Настройки → TorrServer →
+«Использовать TorrServer, установленный на этом устройстве» → «Установить MonoServer»:
+
+- установка — через Homebrew Channel (`luna://org.webosbrew.hbchannel.service/install`):
+  он скачивает `MonoServer-webOS.ipk` из последнего релиза и сверяет SHA-256. Без
+  Homebrew Channel пакет ставят с компьютера через webOS Dev Manager;
+- запуск, остановка и автозапуск — служба самого MonoServer
+  (`luna://online.torrstream.monoserver.service`: `status`, `start`, `stop`, `hold`);
+- «Выключать MonoServer при выходе из приложения»: приложение держит подписку `hold`,
+  оборвалась — служба через 30 секунд гасит сервер. Галка снята — MonoServer работает
+  всегда и запускается вместе с телевизором;
+- уже работающий TorrServer на 8090 (например, torrserv.matrix.app) не трогаем:
+  пользуемся им, пока человек не нажмёт «Перейти на MonoServer»;
+- TorrServer, который приложение скачивало само до 1.0.7
+  (`/media/developer/torrstream-torrserver`), работает, пока не заработает MonoServer, —
+  затем удаляется.
+
+Код — во фронтенде, `torrents.js: WebOSTorrServer`, поэтому появляется и в уже
+установленных версиях приложения.
 
 ## Названия дорожек (ffprobe)
 

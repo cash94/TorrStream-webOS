@@ -6,8 +6,8 @@
 # RELEASE_NOTES_TEST.md, поэтому releases/latest/download по-прежнему ведёт на
 # последнюю обычную. Результат — com.torrstream.app_<версия>_all.ipk и постоянное имя
 # TorrStream-webOS.ipk для ссылки releases/latest/download/TorrStream-webOS.ipk.
-# Встроенный TorrServer (с 1.0.2) — в этой же сборке; ставить свой TorrServer
-# можно только с root через Homebrew Channel.
+# TorrServer на телевизоре — отдельный пакет MonoServer (cash94/MonoServer), его
+# ставит фронтенд через Homebrew Channel.
 # Запуск вручную (Actions → build → Run workflow) — только сборка, ipk в артефакте.
 name: build
 
@@ -50,7 +50,7 @@ jobs:
           esac
           gh release create "$GITHUB_REF_NAME" dist/*.ipk \
             --title "TorrStream для webOS ${GITHUB_REF_NAME#v}" \
-            --notes "Приложение TorrStream для webOS со встроенным TorrServer: на телевизоре с root (Homebrew Channel) TorrServer скачивается и запускается из настроек; без root приложение работает как обычно. Установка: webOS Dev Manager (Developer Mode или root). Отдельная сборка com.torrstream.app.ts больше не нужна — её можно удалить."
+            --notes-file RELEASE_NOTES.md
 
       - name: Артефакт
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}

@@ -5,9 +5,8 @@
 
 Версию подставляет в appinfo.json (в CI — из тега), результат — пакет
 com.torrstream.app_<версия>_all.ipk и его копия с постоянным именем
-TorrStream-webOS.ipk. Встроенный TorrServer с 1.0.2 — в этой же сборке:
-его включает фронтенд TorrStream на любом приложении webOS (torrents.js:
-WebOSTorrServer; ставить свой TorrServer можно только с root).
+TorrStream-webOS.ipk. TorrServer на телевизоре — отдельный пакет MonoServer:
+его ставит и запускает фронтенд TorrStream (torrents.js: WebOSTorrServer).
 
 С 1.0.4 в пакете ещё служба com.torrstream.app.service (service/) со
 статическим ffprobe под armhf — названия аудиодорожек и субтитров для
